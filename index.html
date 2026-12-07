@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI Breakthroughs in Biochemistry</title>
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#17211d; --muted:#5a6a63;
+  --line:#d8e0dc; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d9efec;
+  --warn:#92400e; --warn-bg:#fef3c7; --gold:#b45309; --violet:#6d28d9; --steel:#0369a1; --rose:#be185d;
+  --shadow:0 1px 3px rgba(20,40,35,.08),0 4px 14px rgba(20,40,35,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101614; --surface:#18201d; --surface2:#1f2a26; --ink:#e8efec; --muted:#9db0a7;
+    --line:#2c3a35; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123a35;
+    --warn:#fbbf24; --warn-bg:#3a2c10; --gold:#f59e0b; --violet:#a78bfa; --steel:#38bdf8; --rose:#f472b6;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px;overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.topbar{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.topbar-in{max-width:1060px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.backlink{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+.searchbox{flex:1 1 240px;display:flex;gap:8px}
+.searchbox input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:40px}
+.refreshbtn{padding:8px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--ink);font-weight:700;cursor:pointer;min-height:40px}
+.refreshbtn:hover{background:var(--accent);color:var(--accent-ink)}
+.refreshbtn:disabled{opacity:.75;cursor:wait}
+.updated{font-size:.85rem;color:var(--muted);width:100%}
+.hero{padding:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.hero::after{content:"";display:block;height:3px;margin-top:20px;background:linear-gradient(90deg, var(--accent), var(--gold), transparent);border-radius:2px}
+.hero h1{font-size:2rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{max-width:72ch;color:var(--muted);margin:0 0 12px}
+.hero p strong{color:var(--ink)}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.fchip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:.88rem}
+.fchip b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:18px 0}
+.panel h2{margin:0 0 8px;font-size:1.15rem}
+.panel p{margin:0 0 10px;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+table.rank{width:100%;border-collapse:collapse;font-size:.93rem}
+table.rank th,table.rank td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rank th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+table.rank tbody tr:nth-child(even){background:var(--surface2)}
+.num{text-align:center !important;white-space:nowrap}
+.rankwrap{overflow:visible}
+.scorebar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:44px}
+.scorefill{height:100%;background:var(--accent)}
+.area{margin-top:34px}
+.area>h2{font-size:1.35rem;margin:0 0 4px;letter-spacing:-.01em}
+.area>p{color:var(--muted);margin:0 0 14px;max-width:72ch}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card[data-area="structure"]{border-left:4px solid var(--accent)}
+.card[data-area="design"]{border-left:4px solid var(--gold)}
+.card[data-area="drugs"]{border-left:4px solid var(--violet)}
+.card[data-area="allergy"]{border-left:4px solid var(--steel)}
+.card[data-area="lab"]{border-left:4px solid var(--rose)}
+[data-area-section="structure"] > h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:10px;border-radius:2px}
+[data-area-section="design"] > h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--gold);margin-right:10px;border-radius:2px}
+[data-area-section="drugs"] > h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--violet);margin-right:10px;border-radius:2px}
+[data-area-section="allergy"] > h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--steel);margin-right:10px;border-radius:2px}
+[data-area-section="lab"] > h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--rose);margin-right:10px;border-radius:2px}
+.card.hidden{display:none}
+.card-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.rankbadge{flex:0 0 auto;background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:8px;padding:4px 10px;font-size:.85rem;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card h3{margin:0;font-size:1.08rem;line-height:1.3}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
+.tag.horizon{background:var(--warn-bg);color:var(--warn)}
+.card p{margin:0;font-size:.95rem}
+.card p .lbl{font-weight:700}
+.watch{background:var(--surface2);border-radius:8px;padding:9px 11px;font-size:.92rem}
+.correction{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:9px 11px;font-size:.92rem}
+.correction a{color:inherit;word-break:break-all}
+.scores{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.scores b{color:var(--ink)}
+.card .scores b{font-size:1rem}
+.srcs{font-size:.88rem}
+.srcs a{word-break:break-all}
+.term{border-bottom:2px dotted var(--accent);cursor:help;position:relative;font-weight:600}
+.term .tip{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);z-index:60;width:min(300px,calc(100vw - 32px));max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:11px 13px;font-size:.86rem;font-weight:400;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.term .tip .inhub{display:block;margin-top:6px;opacity:.85}
+.term:hover .tip,.term:focus .tip,.term.open .tip{display:block}
+.srclist{margin:0;padding-left:20px}
+.srclist li{margin-bottom:8px;font-size:.93rem;word-break:break-word}
+.related{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.related{grid-template-columns:1fr 1fr 1fr}}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.relcard b{display:block;margin-bottom:2px}
+.relcard span{font-size:.88rem;color:var(--muted)}
+a.relcard{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+a.relcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.relcard .go{display:block;margin-top:6px;color:var(--accent);font-weight:700;font-size:.88rem}
+@media (prefers-reduced-motion: reduce){a.relcard{transition:none}a.relcard:hover{transform:none}}
+.noresults{display:none;background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:12px 14px;font-weight:600;margin-top:16px}
+@media(max-width:560px){
+  table.rank th:nth-child(3),table.rank td:nth-child(3),table.rank th:nth-child(4),table.rank td:nth-child(4),table.rank th:nth-child(6),table.rank td:nth-child(6),table.rank th:nth-child(7),table.rank td:nth-child(7){display:none}
+  table.rank th,table.rank td{padding:7px 4px;font-size:.88rem}
+  table.rank td:nth-child(2){word-break:break-word}
+  .scorebar{min-width:36px}
+}
+.filterpanel{position:relative}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.preset{padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px}
+.preset.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fgroup{margin:0 0 14px}
+.flabel{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.92rem;cursor:pointer;min-height:38px}
+.seg button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filtermeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.resultcount{font-weight:700}
+.clearbtn{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;min-height:38px}
+.legend{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.pill{font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.owner-ai{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.pill.owner-human{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.pill.st-done{background:var(--accent);color:var(--accent-ink)}
+.pill.st-progress{background:var(--warn-bg);color:var(--warn)}
+.pill.st-notyet{background:var(--surface2);color:var(--muted)}
+.flatnote{display:none;background:var(--accent-soft);border-radius:8px;padding:9px 11px;font-size:.92rem;font-weight:600;margin:0 0 14px}
+footer{margin-top:36px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+.sectionnav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.sectionnav-in{max-width:1060px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.navpill{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+.navpill.nextsteps{background:#f59e0b;border-color:#b45309;color:#16283f;font-size:1.1rem;font-weight:800;padding:10px 22px;animation:nextpulse 2.2s ease-in-out infinite}
+@keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45);transform:scale(1)}50%{box-shadow:0 0 16px 5px rgba(245,158,11,.6);transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.navpill.nextsteps{animation:none}}
+section[id]{scroll-margin-top:72px}
+.statstrip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.9rem;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.4}
+.visualrank{display:flex;flex-direction:column;gap:6px;margin:14px 0 16px}
+.vrow{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start;padding:9px 10px;background:var(--surface2);border-radius:8px}
+.vrank{font-weight:800;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 0;font-size:.9rem;line-height:1.2}
+.vmain{min-width:0}
+.vtitle{font-size:.93rem;font-weight:600;line-height:1.35;word-break:break-word}
+.vmeta{font-size:.82rem;color:var(--muted);margin-top:2px}
+.vbar{height:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.vfill{height:100%;background:var(--accent)}
+@media(max-width:560px){.statstrip{grid-template-columns:1fr 1fr}.stat b{font-size:1.6rem}.vrow{grid-template-columns:42px 1fr;padding:8px}}
+.hero h1{font-size:2.6rem}
+@media(max-width:560px){.hero h1{font-size:2.05rem}}
+.spotlight{margin:18px 0 4px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.spotlight .spotlabel{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:0 0 4px}
+.spotlight h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3}
+.spotlight p{margin:0 0 8px;color:var(--muted);max-width:72ch}
+.spotlight .spotwatch{font-size:.93rem;color:var(--ink)}
+.areachips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.areachip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px;box-shadow:var(--shadow)}
+.areachip .cdot{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+.areachip .ccount{background:var(--surface2);border-radius:99px;padding:1px 8px;font-size:.8rem;font-weight:800}
+.areachip:hover{border-color:var(--accent)}
+@media(min-width:760px){.statstrip{grid-template-columns:repeat(4,1fr)}}
+.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(20,40,35,.14);border-color:var(--accent)}
+.vrow{transition:border-color .15s ease,background .15s ease;cursor:pointer}
+.vrow:hover{outline:2px solid var(--accent);outline-offset:-2px}
+table.rank tbody tr{cursor:pointer}
+table.rank tbody tr:hover td{background:var(--accent-soft)}
+.detailbtn{align-self:flex-start;padding:7px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer;min-height:38px}
+.detailbtn:hover{background:var(--accent);color:var(--accent-ink)}
+.chartgrid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:820px){.chartgrid{grid-template-columns:1fr 1fr}}
+.chartbox h3{margin:0 0 4px;font-size:1rem}
+.chartbox p{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
+.hbar{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 10px}
+.hbar .hlab{font-size:.86rem;font-weight:600;line-height:1.3;word-break:break-word}
+.hbar .htrack{height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.hbar .hfill{height:100%}
+.hbar .hval{font-size:.82rem;color:var(--muted);font-weight:700}
+.histwrap{width:100%}
+.histwrap svg{width:100%;height:auto;display:block}
+.histwrap text{font-family:inherit}
+.tlgroup{margin:0 0 18px}
+.tlgroup h3{margin:0 0 8px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.tlgroup h3 .tlcount{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.tllist{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tlitem{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 11px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;min-height:40px}
+.tlitem:hover{border-color:var(--accent)}
+.tlitem .tlrank{font-weight:800;color:var(--accent);white-space:nowrap}
+.tlitem .tlarea{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.calcgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.calcgrid{grid-template-columns:1fr 1fr}}
+.calcctl label{display:block;font-weight:700;font-size:.95rem;margin:0 0 4px}
+.calcctl label output{color:var(--accent);font-weight:800}
+.calcctl input[type="range"]{width:100%;min-height:44px;accent-color:var(--accent)}
+.calcscale{display:flex;gap:6px;margin:0 0 14px}
+.calcscale button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;min-height:38px}
+.calcscale button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calcresult{background:var(--surface2);border-radius:10px;padding:16px}
+.calcresult .bigscore{font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.calcresult p{margin:8px 0 0;color:var(--ink);font-size:.95rem}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,18,15,.55);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg);border-radius:14px;max-width:720px;width:100%;min-width:0;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.modal-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.modal-bar .mb-title{font-weight:800;font-size:.9rem;color:var(--muted);min-width:0}
+.modal-bar .mb-btns{display:flex;flex-wrap:wrap;gap:6px}
+.mbtn{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;min-height:38px;font-size:.9rem}
+.mbtn:hover{border-color:var(--accent)}
+.modal .card:hover{transform:none}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}.vrow{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">    <div class="searchbox" role="search">
+      <input id="search" type="search" placeholder="Search this hub — try “IgE”, “diffusion”, “peanut”…" aria-label="Search this hub" />
+    </div>
+    <button class="refreshbtn" id="refreshBtn" type="button">↻ Refresh</button>
+    <div class="updated">Last updated: <span id="updatedStamp">December 7, 2026</span> · <span data-total-count>26</span> breakthroughs, ranked by relevance to Sam — a biochemistry student — not by hype. Refresh loads the newest published build of this page, bypassing the browser cache.</div>
+  </div>
+</div>
+
+<nav class="sectionnav" aria-label="Hub sections">
+  <div class="sectionnav-in">
+    <a class="navpill nextsteps" href="#nextsteps">Next Steps →</a>
+    <a class="navpill" href="#ranking">Ranking</a>
+    <a class="navpill" href="#charts">Charts</a>
+    <a class="navpill" href="#timeline">Timeline</a>
+    <a class="navpill" href="#calculator">Calculator</a>
+    <a class="navpill" href="#howto">How to use</a>
+    <a class="navpill" href="#related">Related hubs</a>
+    <a class="navpill" href="#sources">Sources</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>AI Breakthroughs in Biochemistry</h1>
+    <p>Built for <strong>Sam Mentzer</strong> — biochemistry student, and the person currently reviewing the <strong>AnaBench</strong> allergy-benchmark proposal for his professor. The idea comes from <a href="https://github.com/cmcalebm-blip/signalbridge" target="_blank" rel="noopener">SignalBridge</a>: sort incoming science by <strong>importance and feasibility</strong> instead of by noise. This hub does the same thing for the wildest current results where AI meets biochemistry — protein structure and design, de novo proteins, AI-designed drugs — plus the allergy research Sam is closest to.</p>
+    <p>Every card is scored, ranked by <strong>how much it matters to a biochemistry student right now</strong>, and tied to a source you can open and check. Where a result is a preprint, in silico only, or a vendor claim, the card says so — in the open, with the date.</p>
+    <div class="formula">
+      <div class="fchip"><b>Triage score = Importance × Feasibility</b>, each 1–5, so 25 is the max.</div>
+      <div class="fchip"><b>Importance</b> = how much it changes the field — or your studies — if it pans out.</div>
+      <div class="fchip"><b>Feasibility</b> = how close and usable it is right now: published and runnable beats announced and vaporous.</div>
+      <div class="fchip">Rank order = relevance to Sam. A low score can still rank high if it's the only shot at something that matters.</div>
+      <div class="fchip"><b>Reading rule:</b> dotted-underlined terms have plain-language definitions — hover or tap them.</div>
+    </div>
+    <div class="spotlight" id="spotlight" aria-label="Top-ranked breakthrough"></div>
+    <div class="areachips" id="areaChips" aria-label="Jump to an area"></div>
+  </header>
+
+  <div class="statstrip" aria-label="Hub at a glance">
+    <div class="stat"><b data-total-count>26</b><span>Cards on this hub</span></div>
+    <div class="stat"><b>5</b><span>Areas: Structure · Design · Drugs · Allergy · Lab automation</span></div>
+    <div class="stat"><b>25</b><span>Top triage score — OUtMATCH, AlphaFold 2 and AlphaFold 3 all hit the max</span></div>
+    <div class="stat"><b>8</b><span>Allergy &amp; immunology cards — including the AnaBench proposal you're reviewing</span></div>
+  </div>
+
+  <section class="panel" id="nextsteps" aria-label="Next steps">
+    <h2>Next Steps</h2>
+    <p>Last updated: Dec 7, 2026 · <span data-total-count>26</span> cards on this hub. Ranked by priority for Sam — the biochemistry student reading this — not for anyone else.</p>
+    <h3 style="margin:14px 0 4px;font-size:1rem">1 — Do first</h3>
+    <ol style="margin:8px 0 4px;padding-left:22px">
+      <li style="margin-bottom:12px"><strong>Read the guardrail before you cite any IgE number.</strong> Card <a href="#card-3">#3</a> (Hua et al.) is the strongest argument on this hub against the easy assumption that falling IgE means tolerance. If you take one card into your professor conversation, take that one alongside the AnaBench card (<a href="#card-4">#4</a>).</li>
+      <li style="margin-bottom:12px"><strong>Run something this week.</strong> ColabFold (card <a href="#card-26">#26</a>) folds a protein in a browser tab, free. Fold an allergen you care about — Ara h 2 (peanut) or Gal d 1 (egg ovomucoid) — then open the same structure in OpenFold3 or Boltz-2 and compare. That single exercise teaches you more about the state of the field than a month of headlines.</li>
+      <li style="margin-bottom:4px"><strong>Bring three cards to your professor:</strong> AnaBench (<a href="#card-4">#4</a>, the proposal itself), OUtMATCH (<a href="#card-5">#5</a>, the NEJM trial that reset food-allergy treatment), and OpenDDE (<a href="#card-14">#14</a>, open antibody–antigen co-folding — the tool that speaks directly to IgE binding).</li>
+    </ol>
+    <h3 style="margin:14px 0 4px;font-size:1rem">2 — Decisions to make</h3>
+    <ol start="4" style="margin:8px 0 4px;padding-left:22px">
+      <li style="margin-bottom:12px"><strong>Pick one structure stack to actually learn.</strong> OpenFold3 (<a href="#card-11">#11</a>) if you want the fully open AlphaFold 3-class pipeline; Boltz-2 (<a href="#card-12">#12</a>) if binding affinity is your question; Chai-1 (<a href="#card-15">#15</a>) for the fastest local co-folding. All three are free — the scarce resource is your attention, not access.</li>
+      <li style="margin-bottom:4px"><strong>Pick one design pair.</strong> RFdiffusion + ProteinMPNN (cards <a href="#card-17">#17</a> and <a href="#card-18">#18</a>) is the canonical backbone-then-sequence workflow nearly every de novo paper now uses. Learn that pair and you can read the whole design literature.</li>
+    </ol>
+    <h3 style="margin:14px 0 4px;font-size:1rem">3 — In progress (watch, don't chase)</h3>
+    <ol start="6" style="margin:8px 0 4px;padding-left:22px">
+      <li style="margin-bottom:12px"><strong>Trials running now:</strong> Ukko's UKK-0018 tolerogenic mRNA trial (card <a href="#card-2">#2</a>, results expected early 2027) and Regeneron's linvoseltamab + dupilumab plasma-cell trial (card <a href="#card-6">#6</a>, primary completion Aug 31, 2027). Nothing to do but note the dates — the <a href="#timeline">timeline</a> below tracks them.</li>
+      <li style="margin-bottom:4px"><strong>AnaBench needs an academic home.</strong> The spec is publicly audited (card <a href="#card-4">#4</a>); the open step is a faculty PI and EHR data access — which is exactly why a professor conversation matters more than another benchmark tweak.</li>
+    </ol>
+    <h3 style="margin:14px 0 4px;font-size:1rem">4 — Later / excluded</h3>
+    <ol start="8" style="margin:8px 0 4px;padding-left:22px">
+      <li style="margin-bottom:12px"><strong>Excluded items stay excluded</strong> — Protenix-v2 weights (proprietary; only v1 is open — card <a href="#card-13">#13</a>), AlphaFold 3's own weights (available only under DeepMind's terms, not open — that's why the open reproducers on this hub matter), and any “AI cures allergy” headline that reports IgE drops without food-challenge outcomes (card <a href="#card-3">#3</a> is why).</li>
+      <li style="margin-bottom:4px"><strong>Vendor numbers stay labeled.</strong> Developer-reported benchmark gains (Protenix-RNA's +39%, Boltz-2's speed comparisons) are printed on their cards as developer-reported, not independently verified. When an independent benchmark lands, the card gets corrected — dated, in the open.</li>
+    </ol>
+  </section>
+
+  <section class="panel filterpanel" aria-label="Filter and sort breakthroughs">
+    <h2>Filter &amp; sort — find what to do next</h2>
+    <p>Sort by score, separate what you can run yourself from what needs a lab or a trial team, and filter by area. Filters combine with the search box at the top.</p>
+    <div class="presets" role="group" aria-label="Quick views">
+      <button type="button" class="preset" data-preset="top">Highest scores first</button>
+      <button type="button" class="preset" data-preset="ai-now">You can run it — not yet done</button>
+      <button type="button" class="preset" data-preset="human">Needs a lab / trial team</button>
+      <button type="button" class="preset" data-preset="done">Published / available</button>
+      <button type="button" class="preset" data-preset="notyet">Not yet</button>
+    </div>
+    <div class="fgroup">
+      <span class="flabel" id="lbl-sort">Sort cards &amp; table by</span>
+      <div class="seg" role="group" aria-labelledby="lbl-sort" data-filter="sort">
+        <button type="button" data-value="rank" class="active">Relevance (rank)</button>
+        <button type="button" data-value="score">Highest score</button>
+        <button type="button" data-value="imp">Highest importance</button>
+        <button type="button" data-value="feas">Highest feasibility</button>
+        <button type="button" data-value="datenew">Newest first (card date)</button>
+        <button type="button" data-value="dateold">Oldest first (card date)</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel" id="lbl-owner">Who has to do the work?</span>
+      <div class="seg" role="group" aria-labelledby="lbl-owner" data-filter="owner">
+        <button type="button" data-value="all" class="active">All</button>
+        <button type="button" data-value="ai">You can run / use it</button>
+        <button type="button" data-value="human">Needs a lab, trial team, or company</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel" id="lbl-status">Where does it stand?</span>
+      <div class="seg" role="group" aria-labelledby="lbl-status" data-filter="status">
+        <button type="button" data-value="all" class="active">All</button>
+        <button type="button" data-value="done">Published / available</button>
+        <button type="button" data-value="progress">In progress</button>
+        <button type="button" data-value="notyet">Not yet</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel" id="lbl-area">Area</span>
+      <div class="seg" role="group" aria-labelledby="lbl-area" data-filter="area">
+        <button type="button" data-value="all" class="active">All areas</button>
+        <button type="button" data-value="structure">Protein structure &amp; prediction</button>
+        <button type="button" data-value="design">De novo design &amp; enzymes</button>
+        <button type="button" data-value="drugs">Drug discovery</button>
+        <button type="button" data-value="allergy">Allergy &amp; immunology</button>
+        <button type="button" data-value="lab">Lab automation &amp; agent skills</button>
+      </div>
+    </div>
+    <div class="filtermeta">
+      <span class="resultcount" id="resultCount" aria-live="polite"></span>
+      <button type="button" class="clearbtn" id="clearFilters">Clear all filters</button>
+    </div>
+    <p class="legend"><strong>You can run / use it</strong> = open code, open weights, or a published result you can download, fold, cite, or build on today. <strong>Needs a lab, trial team, or company</strong> = the next step is wet-lab work, a clinical trial, or a company's program — you can read it and cite it, but you can't move it yourself. <strong>Published / available</strong> = peer-reviewed, released, or FDA-cleared; <strong>In progress</strong> = a trial running, a preview release, a program underway; <strong>Not yet</strong> = announced, preclinical, or still missing its key result.</p>
+  </section>
+
+  <section class="panel" id="ranking" aria-label="Triage ranking">
+    <h2>Triage ranking — all <span data-total-count>26</span> at a glance</h2>
+    <p id="rankNote">Sorted by relevance to Sam. Scores are Importance (I) × Feasibility (F), out of 25 on every card.</p>
+    <div class="visualrank" id="visualRank" aria-label="Visual ranking"></div>
+    <div class="rankwrap">
+    <table class="rank">
+      <thead><tr><th class="num">#</th><th>Breakthrough</th><th>Area</th><th>Who does the work</th><th>Status</th><th class="num">I</th><th class="num">F</th><th>Score</th></tr></thead>
+      <tbody id="rankBody"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <div class="noresults" id="noResults">No breakthroughs match those filters. Try clearing a filter or using a shorter search word.</div>
+  <div class="flatnote" id="flatNote"></div>
+  <div id="areas"></div>
+
+  <section class="panel" id="charts" aria-label="Charts">
+    <h2>Charts — the hub's own numbers, plotted</h2>
+    <p>Every number in these charts is computed from the <span data-total-count>26</span> cards on this page — their areas, statuses, and triage scores. Nothing is added from outside.</p>
+    <div class="chartgrid">
+      <div class="chartbox">
+        <h3>Top 10 cards by triage score</h3>
+        <p>Score as % of the 25-point max. Tap a bar to open the card's detail view.</p>
+        <div id="chartTop10"></div>
+      </div>
+      <div class="chartbox">
+        <h3>Score distribution — all <span data-total-count>26</span> cards</h3>
+        <p>How many cards land in each score-% band.</p>
+        <div class="histwrap" id="chartHist"></div>
+      </div>
+      <div class="chartbox">
+        <h3>Cards by area</h3>
+        <p>Where the <span data-total-count>26</span> cards sit across the five areas.</p>
+        <div id="chartAreas"></div>
+      </div>
+      <div class="chartbox">
+        <h3>Cards by status &amp; owner</h3>
+        <p>Published vs in progress vs not yet — and who has to do the work.</p>
+        <div id="chartStatus"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="timeline" aria-label="Timeline">
+    <h2>Timeline — all <span data-total-count>26</span> cards by the date on the card</h2>
+    <p>Grouped by the date printed on each card's own label, newest first. Tap any entry to open its detail view.</p>
+    <div id="timelineBody"></div>
+  </section>
+
+  <section class="panel" id="calculator" aria-label="Triage score calculator">
+    <h2>Triage calculator — score a new find the hub's way</h2>
+    <p>Slide Importance and Feasibility and see the triage score — plus where it would land among the <span data-total-count>26</span> cards already here. It uses the hub's own formula (Importance × Feasibility) and nothing else.</p>
+    <div class="calcscale" role="group" aria-label="Calculator scale">
+      <button type="button" data-calcscale="5" class="active">1–5 scale (max 25)</button>
+      <button type="button" data-calcscale="10">1–10 scale (max 100)</button>
+    </div>
+    <div class="calcgrid">
+      <div>
+        <div class="calcctl">
+          <label for="calcImp">Importance — how much it changes the field if it pans out: <output id="calcImpOut">4</output></label>
+          <input type="range" id="calcImp" min="1" max="5" step="1" value="4" />
+        </div>
+        <div class="calcctl">
+          <label for="calcFeas">Feasibility — how close and usable it is right now: <output id="calcFeasOut">4</output></label>
+          <input type="range" id="calcFeas" min="1" max="5" step="1" value="4" />
+        </div>
+      </div>
+      <div class="calcresult" aria-live="polite">
+        <div class="bigscore" id="calcScore">16<span style="font-size:1.1rem;color:var(--muted)"> / 25</span></div>
+        <p id="calcPct"></p>
+        <p id="calcPlace"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="howto" aria-label="How to use this hub">
+    <h2>How to use this hub</h2>
+    <p><strong>Start at the top of the <a href="#ranking">ranking</a>.</strong> Rank is relevance to you, Sam — so #1 is the item most worth your attention this week. Right now that's remibrutinib: the fastest-acting human food-allergy result on the board, and a drug whose mechanism doesn't care which food triggers the reaction.</p>
+    <p><strong>Read “What to watch next” before anything else on a card.</strong> Each watch line carries a date or an event — an early-2027 readout, an Aug 31, 2027 trial completion, a Phase 3 start. When one fires, that's the moment to revisit the card, not before.</p>
+    <p><strong>Use the scores to sort your effort, not your hope.</strong> High feasibility means you can act now: install it, fold something with it, cite it in your review. Low feasibility with high importance — like the plasma-cell trial at #6 — means note the readout date and move on.</p>
+    <p><strong>Check the guardrail.</strong> Card #3 argues <em>against</em> the easiest assumption in allergy research — that falling IgE means tolerance. A hub that only collects good news isn't triage; it's marketing.</p>
+    <p><strong>Use the filters when you have 10 minutes.</strong> “You can run it — not yet done” in the Filter &amp; sort panel is your hands-on short list; “Needs a lab / trial team” is everything to read and cite instead.</p>
+    <p class="note">See also: <a href="#ranking">Ranking</a> · <a href="#nextsteps">Next steps</a> · <a href="#sources">Sources</a></p>
+  </section>
+
+  <section class="panel" id="related" aria-label="Related hubs and projects">
+    <h2>Related hubs &amp; projects</h2>
+    <p>The two GitHub projects below are public — the AnaBench spec audit and the allergy-cure pilot Sam is reviewing.</p>
+    <div class="related">      <a class="relcard" href="https://github.com/cmcalebm-blip/unsolved-science"><b>Unsolved Science — AnaBench spec audit</b><span>PR #1991: the public audit of the AnaBench benchmark design (card #4).</span><span class="go">Open on GitHub →</span></a>
+      <a class="relcard" href="https://github.com/cmcalebm-blip/allergy-cure-pilot"><b>Allergy Cure Pilot</b><span>The public pilot page behind the allergy work in Area 4.</span><span class="go">Open on GitHub →</span></a>
+      <a class="relcard" href="https://muse.ai/s/allergy-cure-research-ff6x0xsm3xitrb/HS0FVgI-_euLkYI3og7qznJNoQwiH0JBXrZeS3d0nag"><b>Allergy Cure Research</b><span>The deep research file behind the allergy cards here.</span><span class="go">Open hub →</span></a>
+      <a class="relcard" href="https://muse.ai/s/allergy-cure-pilot-program-fxv71xvdxjj5sd/XrrqUD0iriJAOa59XIVXKf3RwIX0fDiFlqqDJMnHRow"><b>Allergy Cure Pilot Program</b><span>The pilot program hub — trial routes and the cure direction, in full.</span><span class="go">Open hub →</span></a>
+      <a class="relcard" href="https://muse.ai/s/ai-breakthroughs-hub-qm73xwzxlxtxahxw/bxZ9vjOEwCG7Cr6DaKN-fzZpJMOtz56EHerbJD5KCfA"><b>AI Breakthroughs Hub</b><span>The parent hub this page remixes — the same triage system pointed at AI in general.</span><span class="go">Open hub →</span></a>
+    </div>
+  </section>
+
+  <section class="panel" id="sources" aria-label="Sources">
+    <h2>Sources</h2>
+    <p>Every claim on this page traces to one of these links, listed by card number, used exactly as provided. Links verified open on Dec 7, 2026.</p>
+    <p class="note">See also: <a href="#related">Related hubs</a></p>
+    <ol class="srclist" id="srcList"></ol>
+  </section>
+
+  <footer>AI Breakthroughs in Biochemistry · Built for Sam Mentzer, December 2026. Scores are relevance triage for one reader — a biochemistry student — not scientific ratings. Preprints, in silico results, and developer-reported numbers are labeled as such on their cards.</footer>
+</div>
+
+<div class="modal-overlay" id="detailOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Breakthrough detail view">
+    <div class="modal-bar">
+      <span class="mb-title" id="modalTitle">Detail view</span>
+      <div class="mb-btns">
+        <button type="button" class="mbtn" id="modalPrev">← Prev</button>
+        <button type="button" class="mbtn" id="modalNext">Next →</button>
+        <button type="button" class="mbtn" id="modalClose">✕ Close</button>
+      </div>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+var TERMS = {
+  "IgE": {d:"Immunoglobulin E — the antibody class that triggers allergic reactions. Food-specific IgE is what allergy blood tests measure.", h:"Half the allergy cards turn on IgE — and card #3 shows why a falling IgE number is not the same as tolerance."},
+  "BTK inhibitor": {d:"A drug that blocks Bruton's tyrosine kinase, a switch mast cells and B cells need to fire. Blocking it stops the allergic cascade before it starts.", h:"Remibrutinib (card #1) is a BTK inhibitor — it works regardless of which food triggers the reaction."},
+  "tolerogenic mRNA": {d:"An mRNA shot designed to teach the immune system to tolerate a protein instead of attacking it — a “reverse vaccine.”", h:"Ukko's UKK-0018 (card #2) is the first human test of the idea for peanut allergy."},
+  "plasma cells": {d:"Long-lived antibody factories in the bone marrow. Once a plasma cell is programmed to make IgE against a food, it can keep doing so for years — which is why allergies persist.", h:"The linvoseltamab trial (card #6) tries to delete these cells outright instead of blocking their output."},
+  "co-folding": {d:"Predicting the 3D structure of two or more molecules together — a protein with a drug, DNA, RNA, or another protein — as one interacting complex.", h:"AlphaFold 3 made co-folding famous; OpenFold3, Boltz-2, Chai-1, Protenix and OpenDDE (cards #11–#15) are the open versions."},
+  "diffusion model": {d:"An AI that starts from noise and gradually sculpts it into a structured output — the same idea behind image generators, applied to protein backbones.", h:"RFdiffusion (card #17) designs brand-new protein shapes this way; AlphaFold 3 uses diffusion for atomic coordinates."},
+  "protein language model": {d:"A model trained on millions of protein sequences the way a chatbot is trained on text, so it learns the “grammar” of amino acids — what folds, what functions.", h:"ESM-2 and ESM3 (card #21) are the landmark examples; ESM3 can generate new functional proteins from prompts."},
+  "epitope": {d:"The exact patch on a protein that an antibody grabs. IgE epitopes on an allergen are what trigger a reaction.", h:"Ukko blurred the IgE epitopes out of its redesigned peanut protein (card #2); the peptide pipeline (card #7) screens candidate epitopes in silico."},
+  "FEP": {d:"Free-energy perturbation — the gold-standard physics simulation for how tightly a drug binds its target. Accurate but extremely slow and expensive.", h:"Boltz-2 (card #12) claims near-FEP accuracy at roughly 1000× the speed — for protein–small-molecule pairs only."},
+  "lDDT": {d:"Local distance difference test — a 0-to-1 score for how well a predicted structure matches the true one, focused on local geometry. Higher is better.", h:"Protenix-RNA (card #16) reports validation lDDT of 0.556–0.773 — respectable, and honestly not state-of-the-art."},
+  "AAV": {d:"Adeno-associated virus — a harmless virus shell used as a delivery truck for gene therapy. Its cargo limit is about 4.7 kb of DNA, so size is everything.", h:"TIGR-Tas (card #20) is small enough that the editor plus its guide fit in a single AAV — Cas9 systems usually can't."},
+  "PAM": {d:"Protospacer-adjacent motif — a short DNA sequence a Cas enzyme needs to sit next to its target before it will cut. No PAM, no edit.", h:"TIGR-Tas (card #20) needs no PAM, which widens the set of DNA sites it can reach."},
+  "oral food challenge": {d:"The clinical gold standard for food allergy: eating gradually increasing doses of the food under medical supervision to find the real reaction threshold.", h:"The only outcome that settles an allergy claim — see the guardrail on card #3, where challenges got worse even as IgE fell."},
+  "PPV": {d:"Positive predictive value — of all the cases a test flags as positive, the fraction that are truly positive.", h:"AnaBench's best published baseline (Carrell et al. 2023) reached an external PPV of 78% — the number a new system has to beat (card #4)."}
+};
+function termHTML(name){
+  var t = TERMS[name];
+  return '<span class="term" tabindex="0">'+name+'<span class="tip">'+t.d+'<span class="inhub"><b>In this hub:</b> '+t.h+'</span></span></span>';
+}
+function withTerms(html){
+  return html.replace(/\[\[([^\]]+)\]\]/g, function(m, name){ return TERMS[name] ? termHTML(name) : name; });
+}
+
+var AREAS = [
+  {id:"structure", title:"Protein structure & prediction", blurb:"Five years ago, predicting one protein's shape was a PhD problem. Now open models co-fold proteins with drugs, DNA and RNA on a laptop. These {n} trace the line from AlphaFold 2 to the fully open AlphaFold 3-class reproducers you can run yourself."},
+  {id:"design", title:"De novo protein design & enzyme engineering", blurb:"Not just predicting nature's proteins — writing new ones. Diffusion models sculpt backbones, language models write sequences, and one system here shrinks a genome editor until it fits in a single virus. These {n} are the design toolkit."},
+  {id:"drugs", title:"Drug discovery & AI-designed molecules", blurb:"The first AI-designed drug candidates are now producing human trial data, and genome-scale models predict what a variant does before anyone runs an experiment. These {n} are where the pipeline meets patients."},
+  {id:"allergy", title:"Allergy & immunology", blurb:"The area Sam is closest to — including the AnaBench benchmark he's reviewing. One goal runs through these {n}: move food allergy from avoidance and threshold-raising toward actual tolerance — and measure it honestly, with food challenges, not just blood numbers."},
+  {id:"lab", title:"Lab automation & agent skills for biochemists", blurb:"AI agents that can drive the actual tools of the trade — structure databases, sequence search, variant archives — and the free workhorse that put structure prediction in every browser. These {n} change how a student does daily work, starting now."}
+];
+
+var ITEMS = [
+ {rank:1, o:"human", s:"progress", area:"allergy", title:"Remibrutinib — Phase 2 peanut allergy results", date:"AAAAI 2026 · Phase 2 · Wood et al.", imp:5, feas:4,
+  what:"In a Phase 2 trial of 59 adults, remibrutinib 100 mg twice daily let <b>84% tolerate ≥600 mg of peanut protein at week 4 — versus 0% on placebo</b>. A lower 25 mg arm taken for just <b>1 week hit 88%</b>. No serious adverse events. It's a [[BTK inhibitor]], so the mechanism is allergy-agnostic: it quiets mast cells no matter which food triggers them. A Phase 3 trial is planned.",
+  why:"This is the most personally relevant human result on the hub, Sam — the fastest-acting protection ever shown in food allergy, from a pill, in a week. For your review work it's also the cleanest example of a threshold-raising drug: powerful, fast, and <em>not</em> a cure — stop the drug and the protection goes with it. Knowing exactly which category a result belongs to is the whole game.",
+  watch:"The Phase 3 start, and any sign the program expands beyond peanut to milk, egg, or multi-food cohorts.",
+  sources:[["HCPLive — remibrutinib enables peanut tolerance in as little as 1 week","https://www.HCPLive.com/view/remibrutinib-enables-peanut-tolerance-in-as-little-as-1-week-with-robert-wood-md"],["Pharmacy Times — beyond CSU: remibrutinib in peanut allergy","https://www.pharmacytimes.com/view/beyond-csu-remibrutinib-shows-promise-in-treatment-of-adults-with-peanut-allergy"]]},
+ {rank:2, o:"human", s:"progress", area:"allergy", title:"Ukko UKK-0018 — tolerogenic mRNA peanut therapy, first human trial", date:"First dosed May 7, 2026 · Phase 1/2a", imp:5, feas:3,
+  what:"Ukko computationally redesigned the peanut protein with its [[IgE]]-binding sites blurred out, then delivered it as [[tolerogenic mRNA]] in a lipid nanoparticle — a reverse vaccine meant to teach tolerance, not just block reactions. Up to 40 adults in Australia / New Zealand get three shots, then an [[oral food challenge]]. In mice, treated animals showed no reaction while placebo animals went into severe anaphylaxis. Results are expected early 2027.",
+  why:"This is the closest thing on the board to an actual cure mechanism, and it's aimed at your area: if a redesigned-allergen mRNA can retrain the immune system for peanut, milk and egg versions are the obvious sequel. It's also a biochemistry story end-to-end — epitope engineering, nanoparticle delivery, immune re-education.",
+  watch:"Early-2027 safety and food-challenge results from the first cohort.",
+  sources:[["Allergic Living — mRNA therapy that alters peanut allergen enters first human trial","https://www.allergicliving.com/2026/10/28/mrna-therapy-that-alters-peanut-allergen-enters-first-human-trial/"]]},
+ {rank:3, o:"human", s:"done", area:"allergy", title:"GUARDRAIL — Hua et al.: dupilumab lowered IgE, but challenges got worse", date:"JACI: In Practice · online Sept 24, 2026 · DOI 10.1016/j.jaip.2026.09.012", imp:4, feas:5,
+  what:"In 129 children on dupilumab, food-specific [[IgE]] fell hard — <b>49% for milk, 70% peanut, 78% egg, 89% soy</b>. But food challenges during or after treatment produced <b>more</b> reactions (47.5% vs 20.9%) and more anaphylaxis (25% vs 9%) than before treatment. Read it carefully: retrospective, single-centre, unpaired — it does <b>not</b> prove dupilumab caused the worse outcomes.",
+  why:"This card argues against the easiest assumption in your field, Sam: <b>lower IgE ≠ tolerance</b>. Blood biomarkers are surrogates; the [[oral food challenge]] is the ground truth. Any proposal you review — AnaBench included — that treats an IgE drop as an endpoint deserves this paper thrown at it, politely.",
+  watch:"Whether a paired, prospective follow-up confirms or overturns the picture.",
+  sources:[["Medscape — oral food challenge reactions appear more common on dupilumab","https://www.medscape.com/viewarticle/oral-food-challenge-reactions-appear-more-common-dupilumab-2026a10010kr?src=rss"]]},
+ {rank:4, o:"human", s:"progress", area:"allergy", title:"AnaBench — a validated benchmark for AI-assisted anaphylaxis surveillance", date:"Spec audit 2026 · Unsolved Science PR #1991", imp:5, feas:4,
+  what:"AnaBench is a clinically validated benchmark that scores AI systems on a deceptively hard task: in longitudinal EHR data, tell a <b>true anaphylaxis episode</b> apart from a follow-up visit and from a distinct recurrence. Ground truth uses the <b>2024 GA2LEN criteria</b> with <b>blinded dual-allergist adjudication</b>. The best published baseline is Carrell et al. 2023 — external [[PPV]] 78%, sensitivity 56%. The full design has a public spec audit in the Unsolved Science project, PR #1991.",
+  why:"This is the proposal on your desk, Sam — so you get the honest framing: AnaBench is <b>research infrastructure, not a treatment</b>. Surveillance sounds unglamorous until you realise every allergy trial and safety signal depends on counting anaphylaxis correctly, and right now the field's best automated counter misses nearly half of true episodes. Your professor review is literally the next step in its pipeline: it needs an academic PI and data access to exist.",
+  watch:"A faculty PI signing on and PhysioNet-style data access — the two gates between the audited spec and a running benchmark.",
+  sources:[["Unsolved Science — AnaBench spec audit, PR #1991 (repo)","https://github.com/cmcalebm-blip/unsolved-science"],["Allergy Cure Pilot — public project page","https://github.com/cmcalebm-blip/allergy-cure-pilot"]]},
+ {rank:5, o:"human", s:"done", area:"allergy", title:"OUtMATCH — omalizumab for multi-food allergy (NEJM 2024)", date:"NEJM · March 2024 · Wood et al.", imp:5, feas:5,
+  what:"The OUtMATCH trial randomised 177 children and adolescents allergic to peanut and at least two other foods. After 16–20 weeks of omalizumab — an anti-[[IgE]] antibody — <b>67% could tolerate ≥600 mg of peanut protein versus 7% on placebo</b>, with similar threshold gains for cashew, milk, and egg. The FDA extended omalizumab's approval to food allergy in February 2024 on these data.",
+  why:"If you cite one trial to show your professor you understand where food-allergy treatment actually stands, Sam, it's this one: NEJM-grade, multi-food, challenge-verified — and still threshold-raising, not tolerance. It defines the bar every “cure” claim on this hub has to clear, and its milk and egg arms are the reference data for the whole cure direction.",
+  watch:"Long-term and discontinuation data — what happens to thresholds after omalizumab stops.",
+  sources:[["NEJM — omalizumab for the treatment of multiple food allergies (OUtMATCH)","https://www.nejm.org/doi/full/10.1056/NEJMoa2312382"]]},
+ {rank:6, o:"human", s:"progress", area:"allergy", title:"Linvoseltamab + dupilumab — deleting the cells that make IgE", date:"Phase 1 · NCT06369467 · primary completion Aug 31, 2027", imp:5, feas:2,
+  what:"Regeneron's bet is the most radical on this hub: a BCMA × CD3 bispecific antibody (linvoseltamab) to kill the [[plasma cells]] that manufacture [[IgE]], layered on chronic dupilumab. The Phase 1 trial enrols only <b>6 adults</b> with severe IgE-mediated food allergy — milk and egg are in the inclusion list. No results yet; primary completion is Aug 31, 2027.",
+  why:"Every other allergy card here manages the reaction or retrains the response. This one deletes the factory. If it works, it's the first mechanism that could plausibly be called curative — and if plasma-cell depletion turns out too blunt an instrument, that negative result reshapes the field too. Six patients, enormous information value.",
+  watch:"First safety readouts ahead of the Aug 31, 2027 primary completion — and any expansion beyond 6 patients.",
+  sources:[["Regeneron clinical trials — NCT06369467","https://clinicaltrials.regeneron.com/clinical-trials/a0MPr0000006GRuMAM/nct06369467"]]},
+ {rank:7, o:"human", s:"notyet", area:"allergy", title:"Immuno-informatics peptide pipeline — peanut, egg and milk candidates in silico", date:"Research Square preprint · 2026", imp:4, feas:3,
+  what:"A computational pipeline screened allergens from peanut, egg (Gal d 1/2/3) and milk whey (Bos d 4/5), predicting [[epitope]] risk and shortlisting <b>23 prioritised low-risk peptide candidates</b> for immunotherapy development.",
+  correction:"Caveat (Dec 7, 2026): this is a preprint, and the work is in silico only — no wet-lab validation of any candidate yet. Predictions are a shortlist, not a result.",
+  why:"This is the front end of the peptide-immunotherapy idea, done with the tools from Areas 1–2 of this hub — and it covers exactly your three foods, Sam. It's also a perfect specimen for your critical eye: the distance between “23 candidates in a spreadsheet” and “one peptide in a mouse” is where most computational allergy papers quietly end.",
+  watch:"Any wet-lab follow-up — binding assays or cell work on even one of the 23 candidates.",
+  sources:[["Research Square — immuno-informatics peptide pipeline (PDF)","https://www.researchsquare.com/article/rs-11067625/latest.pdf"]]},
+ {rank:8, o:"human", s:"progress", area:"allergy", title:"PVX108 — peptide immunotherapy for peanut allergy (Aravax)", date:"Phase 2 · Aravax", imp:4, feas:3,
+  what:"PVX108 takes the opposite design philosophy to whole-allergen immunotherapy: instead of the full peanut protein, it uses a mixture of short synthetic peptides carrying the dominant T-cell [[epitope]]s — chosen to retrain the immune response <b>without</b> the IgE-binding regions that make dosing dangerous. Developed by Aravax (Melbourne), it has progressed through Phase 1 into Phase 2 testing in peanut-allergic patients.",
+  why:"Pair this with card #7, Sam: PVX108 is what the in silico peptide idea looks like after a company spends years pushing it toward the clinic. The design logic — keep the T-cell conversation, delete the IgE trigger — is the same logic as Ukko's blurred allergen (card #2), executed with peptides instead of mRNA. Two routes, one idea: that's a pattern worth naming in your review.",
+  watch:"Phase 2 progress and any published challenge-outcome data.",
+  sources:[["Aravax — PVX108 program","https://www.aravax.com.au"]]},
+ {rank:9, o:"ai", s:"done", area:"structure", title:"AlphaFold 3 — structure prediction grows up into co-folding", date:"Nature · May 2024 · Abramson et al.", imp:5, feas:5,
+  what:"AlphaFold 3 extended structure prediction from single proteins to <b>[[co-folding]]</b>: proteins together with small molecules, DNA, RNA, ions and modified residues, using a [[diffusion model]] to generate atomic coordinates. Published in Nature in May 2024, it set the accuracy bar every model in this section is measured against — while its own weights stayed behind DeepMind's terms, which is why the open reproducers below exist.",
+  why:"You will cite this paper for the rest of your career, Sam. It's also the reference point for the hub's most useful practical lesson: the frontier model isn't always the one you can use — cards #11–#15 are the open ecosystem that grew up because AF3's weights weren't.",
+  watch:"Successor releases from DeepMind — and whether the open models (cards #11–#13) close the remaining accuracy gap.",
+  sources:[["Nature — accurate structure prediction of biomolecular interactions with AlphaFold 3","https://www.nature.com/articles/s41586-024-07487-w"]]},
+ {rank:10, o:"ai", s:"done", area:"structure", title:"AlphaFold 2 — the 2021 result that started all of this", date:"Nature · July 2021 · Jumper et al. — foundational", imp:5, feas:5, horizon:true,
+  what:"AlphaFold 2 solved the 50-year protein-folding problem at CASP14, predicting structures at near-experimental accuracy from sequence alone. The Nature paper (July 2021) and the open AlphaFold Database turned structure from a scarce experimental product into a free lookup — hundreds of millions of predicted structures, including essentially every allergen on this hub.",
+  why:"Foundational is not a polite word for old, Sam — every other structure card here is downstream of this one, and the database is still the first place to check any protein you meet, allergens included. If a protein's AF2 model exists, you start there before you fold anything yourself.",
+  watch:"Nothing to watch — it's infrastructure now. The live question is what the co-folding generation (cards #9, #11–#15) does to its legacy.",
+  sources:[["Nature — highly accurate protein structure prediction with AlphaFold 2","https://www.nature.com/articles/s41586-021-03819-2"]]},
+ {rank:11, o:"ai", s:"progress", area:"structure", title:"OpenFold3 — the fully open AlphaFold 3-class reproducer", date:"GitHub · research preview, updated 2026", imp:4, feas:4,
+  what:"OpenFold3 reproduces AlphaFold 3-class prediction — protein, RNA, DNA and small molecules — with <b>everything</b> open under Apache-2.0: code, weights, training data and training code. The v0.5.1 release cut feature memory from ~8.2 GB to ~430 MB, which is the difference between “needs a cluster” and “runs on a workstation.” Still labelled a research preview.",
+  why:"For a student, this is the AF3-class model you can actually install, read, and modify, Sam — no licence wall, no server queue. If you want to understand how co-folding works rather than just use it, this is the codebase to open.",
+  watch:"The move from research preview to a stable 1.0 — and independent benchmark comparisons against AF3 itself.",
+  sources:[["GitHub — OpenFold3 (AlQuraishi Lab / OpenFold consortium)","https://github.com/aqlaboratory/openfold-3"]]},
+ {rank:12, o:"ai", s:"done", area:"structure", title:"Boltz-2 — structure plus binding affinity in one open model", date:"June 2025 · MIT Jameel Clinic / Recursion", imp:4, feas:4,
+  what:"Boltz-2 does two jobs in one open model: [[co-folding]] a protein with a ligand, and predicting the <b>binding affinity</b> of the complex. Against the [[FEP]] gold standard it reports a Pearson correlation of 0.62 at roughly <b>1000× the speed</b> of OpenFE. The honest limits are printed on the tin: affinity prediction is protein–small-molecule only, and ligands are capped at 128 atoms.",
+  why:"Structure tells you a drug fits; affinity tells you whether it holds on. Getting both from one free model changes what a student project can attempt, Sam — virtual screening exercises that used to need a physics cluster now fit in a coursework timeline. Just respect the 128-atom ceiling before you design a study around it.",
+  watch:"Independent affinity benchmarks beyond the developers' own FEP+ comparison.",
+  sources:[["GitHub — Boltz-2 (Wohlwend et al.)","https://github.com/jwohlwend/boltz"]]},
+ {rank:13, o:"ai", s:"done", area:"structure", title:"Protenix-v1 + PXMeter — open model that beat AlphaFold 3, and the harness that proves it", date:"2025 · ByteDance", imp:4, feas:4,
+  what:"Protenix-v1 is the first <b>fully open</b> model reported to outperform AlphaFold 3 — Apache-2.0 code and weights. Its companion, PXMeter, is the open benchmark harness that makes the claim checkable: <b>6,000+ complexes</b> across the standard test sets, runnable by anyone.",
+  correction:"Warning (Dec 7, 2026): Protenix-v2's weights are proprietary. Only v1 is open — check which version you're downloading before you cite “open” in your own work.",
+  why:"The model matters, but PXMeter might matter more to you, Sam: benchmarks are how this field argues, and an open harness over 6,000 complexes is the difference between “trust our chart” and “run it yourself.” That's the same instinct behind AnaBench (card #4) — public spec, public scoring.",
+  watch:"Whether independent groups reproduce the AF3-beating result on PXMeter — and whether v2 ever opens up.",
+  sources:[["GitHub — Protenix","https://github.com/bytedance/Protenix"],["GitHub — PXMeter","https://github.com/bytedance/PXMeter"]]}
+];
+
+ITEMS.push(
+ {rank:14, o:"ai", s:"notyet", area:"structure", title:"OpenDDE — open co-folding with an antibody–antigen checkpoint", date:"Preview release · 2026", imp:4, feas:3,
+  what:"OpenDDE is a 655M-parameter open all-atom [[co-folding]] model whose headline checkpoint is specialised for <b>antibody–antigen</b> complexes. Reported ranked success: <b>51% on PXMeter-AB, 70% on FoldBench-AB, 66.4% on 2026ARK-AB</b>. It's a preview release and needs an NVIDIA GPU.",
+  why:"Antibody–antigen is your interface, Sam — [[IgE]] gripping an allergen [[epitope]] is exactly an antibody–antigen complex. A specialised open checkpoint for that geometry is the most directly allergy-relevant modelling tool on this hub, and the one most worth bringing to your professor alongside AnaBench.",
+  watch:"A stable release, and any group applying it to IgE–allergen complexes specifically.",
+  sources:[["GitHub — OpenDDE (Aureka Research)","https://github.com/aurekaresearch/OpenDDE"]]},
+ {rank:15, o:"ai", s:"done", area:"structure", title:"Chai-1 — fast open co-folding you can run today", date:"October 2024 · Chai Discovery", imp:4, feas:4,
+  what:"Chai-1 is a multi-modal foundation model for molecular structure prediction — proteins, small molecules, DNA, RNA and glycans in one [[co-folding]] pass — released with open weights for research use and a simple Python interface. It became the default “just try it locally” option in the AF3 generation of models.",
+  why:"Of the open co-folders, this is the lowest-friction one to put in a student workflow, Sam: pip-installable, scriptable, and good enough to sanity-check an idea before you spend compute on the heavier models. Friction is a real variable in what science gets done.",
+  watch:"Chai Discovery's successor models and how the open weights track them.",
+  sources:[["GitHub — chai-lab (Chai-1)","https://github.com/ChaiDiscovery/chai-lab"]]},
+ {rank:16, o:"ai", s:"notyet", area:"structure", title:"Protenix-RNA (LiteFold) — open RNA structure prediction, honestly mid-pack", date:"Hugging Face · 2026", imp:3, feas:3,
+  what:"Protenix-RNA fine-tunes ByteDance's open Protenix Base v1.0.0 for RNA structure prediction. Best validation [[lDDT]] of 0.556–0.773 across its test sets — a <b>+39% improvement that is developer-reported</b> — under Apache 2.0.",
+  correction:"Honest standing (Dec 7, 2026): on three CASP17 RNA designs it scores below Stanford's Nucleo. Useful and open — but not state-of-the-art, and this card won't pretend otherwise.",
+  why:"RNA is the molecule your mRNA-therapy card (#2) is made of, Sam, and RNA structure prediction is years behind protein prediction — which makes it a field where a student can still see the frontier from the shore. A mid-pack open model with honest numbers is a better teacher than a leaderboard screenshot.",
+  watch:"CASP17 results and whether the next fine-tune closes the gap to Nucleo.",
+  sources:[["Hugging Face — LiteFold / protenix-rna","https://huggingface.co/LiteFold/protenix-rna"]]},
+ {rank:17, o:"ai", s:"done", area:"design", title:"RFdiffusion — designing proteins that don't exist in nature", date:"Nature · July 2023 · Watson et al., Baker Lab", imp:5, feas:4,
+  what:"RFdiffusion fine-tunes a structure-prediction network into a [[diffusion model]] that generates entirely new protein backbones — binders, oligomers, symmetric assemblies, enzyme scaffolds — from a functional specification. Published in Nature in July 2023, it turned de novo design from a specialist craft into a general tool, and it is the generator half of the standard modern design workflow.",
+  why:"This is the paper that made “design a protein” a sentence a student can act on, Sam. Pair it with ProteinMPNN (card #18) — RFdiffusion draws the shape, MPNN writes the sequence — and you hold the same two tools the pros reach for first. The Nature Communications review on card #19 maps where they fit.",
+  watch:"Wet-lab success rates climbing from designed binders toward designed enzymes with real catalytic numbers.",
+  sources:[["Nature — de novo design of protein structure and function with RFdiffusion","https://www.nature.com/articles/s41586-023-06415-8"]]},
+ {rank:18, o:"ai", s:"done", area:"design", title:"ProteinMPNN — writing the sequence for a designed backbone", date:"Science · September 2022 · Dauparas et al., Baker Lab", imp:4, feas:5,
+  what:"ProteinMPNN solves the inverse-folding problem: give it a backbone shape, and it writes amino-acid sequences that will fold into it — far faster and more reliably than the physics-based design tools before it. It rescues designs that other sequence methods lose, and it has become a default step in nearly every de novo pipeline, including the ones behind designed binders and nanoparticles.",
+  why:"If RFdiffusion is the architect, this is the engineer who makes the building stand up, Sam. It's small, fast, open, and runnable on modest hardware — the single most “install it this weekend” design tool on the hub, and the second half of the pair your professor will expect you to know.",
+  watch:"Its descendants — ligand- and nucleic-acid-aware variants (LigandMPNN and friends) widening what can be designed around a backbone.",
+  sources:[["GitHub — ProteinMPNN (Dauparas Lab)","https://github.com/dauparas/ProteinMPNN"]]},
+ {rank:19, o:"ai", s:"done", area:"design", title:"De novo protein design for synthetic biology — the map of the whole field", date:"Nature Communications · 2026 · review · 17:12244", imp:4, feas:5,
+  what:"A hierarchical review of de novo protein design for synthetic biology (DOI 10.1038/s41467-026-80023-8). It surveys the structure predictors — AlphaFold 3, RoseTTAFold, ESMFold, Chai-1, Boltz-2, Protenix — the designers — RFdiffusion, Chroma, RFantibody, BindCraft — and protein language models including CasGen and OpenCRISPR-1, up to protein logic gates and a synthetic protein-level neural network running in mammalian cells.",
+  correction:"Honest note (Dec 7, 2026): this is a review, not a new result. Its value is the map, not a discovery — read it to organise the field, cite the primaries for claims.",
+  why:"Every other design card on this hub appears in this review's framework, Sam — which makes it the fastest route from “I've heard of RFdiffusion” to “I can place each tool in the pipeline and say what it can't do.” For a student, one good map beats fifty scattered papers.",
+  watch:"Nothing to watch — it's a reference. The papers it surveys are the watch items (cards #9–#18).",
+  sources:[["Nature Communications — de novo protein design for synthetic biology","https://www.nature.com/articles/s41467-026-80023-8"]]},
+ {rank:20, o:"human", s:"notyet", area:"design", title:"TIGR-Tas — a genome editor small enough to fit in one virus", date:"bioRxiv · December 2026 · preprint · Princeton (Myhrvold group)", imp:4, feas:3,
+  what:"TIGR-Tas is a [[PAM]]-independent DNA-targeting system built around Tas, a protein of only <b>373 amino acids</b> (Cas9 is ~1368), guided by a 36-nt RNA. An EvolvePro-evolved variant (E140L) binds DNA ~4× better; editing topped <b>80% at 3 loci</b> in human cells, CRISPRi cut 3 genes by 85–98%, and CRISPRa boosted expression 100–300×. Both constructs fit in a <b>single [[AAV]] (~4.6 kb)</b>, and AAV5 delivery into mouse liver cut Pcsk9 by 70–80%.",
+  correction:"Caveat (Dec 7, 2026): preprint, not yet peer-reviewed, and the editing numbers are cell-culture results. Exciting geometry, early evidence.",
+  why:"Size is destiny in gene delivery, Sam — a complete editor in one AAV removes the two-virus problem that throttles in vivo editing. And notice the method: EvolvePro used a [[protein language model]] to evolve the protein. Design tools improving a genome editor is this whole hub in miniature.",
+  watch:"Peer review of the preprint, and any in vivo editing beyond the liver Pcsk9 demonstration.",
+  sources:[["bioRxiv — TIGR-Tas preprint","https://www.biorxiv.org/content/10.64898/2026.12.02.770881v1"],["GitHub — EvolvePro","https://github.com/idmjky/EvolvePro"]]},
+ {rank:21, o:"ai", s:"done", area:"design", title:"ESM-2 and ESM3 — protein language models learn the grammar of sequence", date:"Science · 2023–2024 · Meta AI / EvolutionaryScale", imp:4, feas:4,
+  what:"ESM-2 showed that a [[protein language model]] trained on sequences alone learns structure well enough to fold proteins (ESMFold) and map evolutionary constraint. ESM3 went further: a multimodal model over sequence, structure and function that can <b>generate</b> new proteins from prompts — its flagship demo created a new fluorescent protein far from any natural sequence.",
+  why:"Language models are the second great idea in this field, Sam — where diffusion models sculpt shapes, ESM-style models read and write the sequence text itself. TIGR-Tas's EvolvePro variant (card #20) exists because of this line of work, and half the tools in the review on card #19 assume it.",
+  watch:"Open ESM successors and how generated proteins perform when they leave the demo and enter assays.",
+  sources:[["GitHub — facebookresearch/esm (ESM-2)","https://github.com/facebookresearch/esm"],["EvolutionaryScale — ESM3","https://www.evolutionaryscale.ai"]]},
+ {rank:22, o:"ai", s:"done", area:"structure", title:"RoseTTAFold — the open academic answer to AlphaFold 2", date:"Science · July 2021 · Baek et al., Baker Lab — foundational", imp:4, feas:5, horizon:true,
+  what:"Published in Science within weeks of AlphaFold 2, RoseTTAFold brought near-AlphaFold accuracy from an academic lab with fully open code — a three-track network that reasons over sequence, distance and coordinates together. It seeded the Baker Lab ecosystem that later produced RFdiffusion and ProteinMPNN, and its descendants (RoseTTAFold All-Atom) joined the co-folding generation.",
+  why:"RoseTTAFold is why the open ecosystem on this hub exists at all, Sam: it proved a university lab could match a corporate giant and give the result away. When you read the design cards, you're reading its grandchildren.",
+  watch:"Nothing pending — its lineage is the watch item (cards #17–#19).",
+  sources:[["Science — accurate prediction of protein structures and interactions using RoseTTAFold","https://www.science.org/doi/10.1126/science.abj8754"]]},
+ {rank:23, o:"human", s:"progress", area:"drugs", title:"INS018_055 — an AI-designed drug with Phase 2a human data", date:"Nature Medicine · June 2025 · Insilico Medicine", imp:4, feas:3,
+  what:"INS018_055 is a small-molecule TNIK inhibitor for idiopathic pulmonary fibrosis whose <b>target and molecule were both found by AI</b> (Insilico's PandaOmics and Chemistry42 platforms). In 2025 it reported Phase 2a results in Nature Medicine — the first time a fully AI-originated drug candidate produced randomised human efficacy and safety data of this kind.",
+  correction:"Read precisely (Dec 7, 2026): Phase 2a is early, small, and in lung fibrosis — proof that the AI pipeline can reach human data, not proof it beats conventional discovery on approval rates. That verdict needs Phase 3 and more shots on goal.",
+  why:"Most “AI drug discovery” is a press release about a molecule that exists only in a computer, Sam. This one has patients, doses, and a Nature Medicine paper — which makes it the reference case for every claim in this area, including the sceptical ones you'll want to make in your own writing.",
+  watch:"Phase 3 planning and readouts — and whether a second AI-originated candidate from any company replicates the feat.",
+  sources:[["Insilico Medicine — INS018_055 program","https://insilico.com"]]},
+ {rank:24, o:"ai", s:"done", area:"drugs", title:"AlphaGenome — predicting what a DNA variant does, at genome scale", date:"Nature · 2025 · Google DeepMind", imp:4, feas:4,
+  what:"AlphaGenome is DeepMind's model for regulatory DNA: given up to a megabase of sequence, it predicts how a single variant changes gene expression, splicing, chromatin state and more, across thousands of experimental tracks at once. It extends the AlphaFold playbook — deep learning over raw biological sequence — from proteins to the non-coding genome where most disease-associated variants live.",
+  why:"Your coursework lives in proteins, Sam, but the variants that predispose people to disease mostly don't. AlphaGenome is the bridge: target discovery and variant interpretation are becoming prediction problems with the same shape as folding — and the DeepMind Science Skills on card #25 already wire it into agent workflows.",
+  watch:"Prospective validation — predicted variant effects checked against fresh experimental data, not just held-out tracks.",
+  sources:[["Nature — AlphaGenome paper (DeepMind)","https://www.nature.com/articles/s41586-025-09453-6"]]},
+ {rank:25, o:"ai", s:"done", area:"lab", title:"DeepMind Science Skills — an agent toolkit for working biochemists", date:"GitHub · 2026 · Google DeepMind", imp:4, feas:5,
+  what:"A public library of roughly <b>40 agent skills</b> that let an AI assistant drive real life-science tools: AlphaGenome, AlphaFold, UniProt, Foldseek, MMseqs2/BLAST, the PDB, ClinVar, gnomAD, GTEx, ENCODE, Ensembl, STRING, Reactome and ChEMBL — plus literature search across PubMed, bioRxiv and Europe PMC.",
+  why:"This is the card that changes your Tuesday, Sam: an agent that can look up a structure, check a variant, pull a pathway and search the literature in one conversation collapses the tab-switching tax on every assignment and literature review you write. It's also the shape of lab work to come — the skill is knowing which tool to ask for, and how to check its answer.",
+  watch:"New skills landing in the repo — and the first published studies that used agent-driven toolchains end-to-end.",
+  sources:[["GitHub — google-deepmind/science-skills","https://github.com/google-deepmind/science-skills"]]},
+ {rank:26, o:"ai", s:"done", area:"lab", title:"ColabFold — AlphaFold in a browser tab, free", date:"Nature Methods · May 2022 · Mirdita et al.", imp:4, feas:5,
+  what:"ColabFold wrapped AlphaFold 2 and RoseTTAFold into free Google Colab notebooks, with fast MMseqs2-based sequence search doing the heavy lifting. It collapsed the cost of folding a protein — or a complex — to zero and a few minutes, and it remains the way most students (and many labs) run their first serious predictions.",
+  why:"Start here, Sam — literally. This week's Next Step (fold Ara h 2 or Gal d 1) runs on this card. Every fancier model on the hub is easier to judge once your hands know what a pLDDT plot and a PAE matrix are telling you, and ColabFold is still the cheapest teacher there is.",
+  watch:"Nothing scheduled — it's mature infrastructure. Its role now is the on-ramp to cards #11–#15.",
+  sources:[["GitHub — ColabFold (Söding Lab)","https://github.com/sokrypton/ColabFold"]]}
+);
+
+var areaName = {}; AREAS.forEach(function(a){ areaName[a.id]=a.title; });
+var NUMWORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six"];
+function numWord(n){ return NUMWORDS[n] || String(n); }
+function areaBlurb(a){
+  var total = ITEMS.filter(function(it){ return it.area===a.id; }).length;
+  return a.blurb.replace("{n}", numWord(total));
+}
+function scoreOf(it){ return it.imp*it.feas; }
+function scaleOf(it){ return it.scale || 5; }
+function maxOf(it){ var sc = scaleOf(it); return sc*sc; }
+function pctOf(it){ return scoreOf(it)/maxOf(it); }
+var OWNER = {ai:{label:"You can run / use it", pill:"owner-ai"}, human:{label:"Needs a lab, trial team, or company", pill:"owner-human"}};
+var STATUS = {done:{label:"Published / available", pill:"st-done"}, progress:{label:"In progress", pill:"st-progress"}, notyet:{label:"Not yet", pill:"st-notyet"}};
+function ownerPill(it){ var o=OWNER[it.o]||OWNER.human; return '<span class="pill '+o.pill+'">'+o.label+'</span>'; }
+function statusPill(it){ var s=STATUS[it.s]||STATUS.notyet; return '<span class="pill '+s.pill+'">'+s.label+'</span>'; }
+
+var MONTHS = {january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,sept:9,october:10,november:11,nov:11,december:12,dec:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,oct:10};
+var MONTHNAMES = ["","January","February","March","April","May","June","July","August","September","October","November","December"];
+function dateKey(it){
+  var s = it.date;
+  var ym = s.match(/(19|20)\d\d/);
+  if(!ym) return {key:-1, year:0, month:0, day:0};
+  var year = parseInt(ym[0],10);
+  var low = s.toLowerCase();
+  var month = 0, mIdx = -1, mLen = 0;
+  for(var name in MONTHS){
+    var idx = low.indexOf(name);
+    if(idx>-1 && (mIdx===-1 || idx<mIdx)){ month = MONTHS[name]; mIdx = idx; mLen = name.length; }
+  }
+  var day = 0;
+  if(mIdx>-1){
+    var after = s.slice(mIdx+mLen).match(/(\d{1,2})/);
+    if(after) day = parseInt(after[1],10);
+  }
+  return {key: year*10000 + month*100 + day, year:year, month:month, day:day};
+}
+function dateGroupLabel(it){
+  var d = dateKey(it);
+  if(d.year===0) return "No date stated on the card";
+  if(d.month===0) return d.year+" — month not stated on the card";
+  return MONTHNAMES[d.month]+" "+d.year;
+}
+
+var state = {sort:"rank", owner:"all", status:"all", area:"all", q:""};
+function sortItems(list){
+  var out = list.slice();
+  if(state.sort==="score") out.sort(function(a,b){ return pctOf(b)-pctOf(a) || b.imp-a.imp || a.rank-b.rank; });
+  else if(state.sort==="imp") out.sort(function(a,b){ return (b.imp/scaleOf(b))-(a.imp/scaleOf(a)) || pctOf(b)-pctOf(a) || a.rank-b.rank; });
+  else if(state.sort==="feas") out.sort(function(a,b){ return (b.feas/scaleOf(b))-(a.feas/scaleOf(a)) || pctOf(b)-pctOf(a) || a.rank-b.rank; });
+  else if(state.sort==="datenew") out.sort(function(a,b){ return dateKey(b).key-dateKey(a).key || a.rank-b.rank; });
+  else if(state.sort==="dateold") out.sort(function(a,b){ return dateKey(a).key-dateKey(b).key || a.rank-b.rank; });
+  else out.sort(function(a,b){ return a.rank-b.rank; });
+  return out;
+}
+function visibleItems(){
+  return ITEMS.filter(function(it){
+    if(state.owner!=="all" && it.o!==state.owner) return false;
+    if(state.status!=="all" && it.s!==state.status) return false;
+    if(state.area!=="all" && it.area!==state.area) return false;
+    if(state.q){
+      var hay = (it.title+' '+it.what+' '+it.why+' '+it.watch+' '+(it.correction||'')).replace(/<[^>]+>/g,' ').toLowerCase();
+      if(hay.indexOf(state.q)===-1) return false;
+    }
+    return true;
+  });
+}
+
+function renderRank(){
+  var list = sortItems(visibleItems());
+  var tb = document.getElementById('rankBody');
+  tb.innerHTML = list.map(function(it){
+    var s = scoreOf(it), mx = maxOf(it);
+    return '<tr data-detail="'+it.rank+'" title="Open detail view"><td class="num"><b>#'+it.rank+'</b></td><td>'+it.title+'</td><td>'+areaName[it.area]+'</td><td>'+(OWNER[it.o]?OWNER[it.o].label:it.o)+'</td><td>'+(STATUS[it.s]?STATUS[it.s].label:it.s)+'</td><td class="num">'+it.imp+'</td><td class="num">'+it.feas+'</td><td><div class="scorebar"><div class="scorefill" style="width:'+(s/mx*100)+'%"></div></div><b>'+s+'</b>/'+mx+'</td></tr>';
+  }).join('');
+  var vr = document.getElementById('visualRank');
+  if(vr){
+    vr.innerHTML = list.map(function(it){
+      var s = scoreOf(it), mx = maxOf(it);
+      return '<div class="vrow" data-detail="'+it.rank+'" role="button" tabindex="0" title="Open detail view"><div class="vrank">#'+it.rank+'</div><div class="vmain"><div class="vtitle">'+it.title+'</div><div class="vmeta">'+areaName[it.area]+' · Score '+s+'/'+mx+' · I '+it.imp+' · F '+it.feas+'</div><div class="vbar"><div class="vfill" style="width:'+(s/mx*100)+'%"></div></div></div></div>';
+    }).join('');
+  }
+  var note = document.getElementById('rankNote');
+  if(note){
+    var sortLabel = state.sort==="score" ? "Highest score first (by score % of max)" : state.sort==="imp" ? "Highest importance first" : state.sort==="feas" ? "Highest feasibility first" : state.sort==="datenew" ? "Newest first — by the date printed on each card" : state.sort==="dateold" ? "Oldest first — by the date printed on each card" : "Relevance to Sam (rank order)";
+    note.textContent = "Showing "+list.length+" of "+ITEMS.length+" · Sorted by: "+sortLabel+". Scores are Importance (I) × Feasibility (F), out of 25 on every card. Rank order is relevance to Sam — explicitly not score order.";
+  }
+}
+
+function correctionHTML(it){
+  if(!it.correction) return '';
+  var linked = it.correction.replace(/(https:\/\/[^\s]+)$/, function(u){ return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'; });
+  return '<div class="correction">'+linked+'</div>';
+}
+function cardHTML(it, forModal){
+  var sc = scaleOf(it), mx = maxOf(it);
+  var srcLinks = it.sources.map(function(s){ return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>'; }).join(' · ');
+  return '<article class="card" id="card-'+it.rank+'" data-area="'+it.area+'" data-owner="'+it.o+'" data-status="'+it.s+'" data-rank="'+it.rank+'" data-pct="'+pctOf(it)+'">'
+    + '<div class="card-top"><h3>'+it.title+'</h3><span class="rankbadge">#'+it.rank+'</span></div>'
+    + '<div class="tagrow"><span class="tag">'+it.date+'</span>'+(it.horizon?'<span class="tag horizon">Foundational — the result the rest builds on</span>':'')+'</div>'
+    + '<div class="tagrow">'+ownerPill(it)+' '+statusPill(it)+'<span class="pill st-notyet">Score '+Math.round(pctOf(it)*100)+'% of max</span></div>'
+    + '<p><span class="lbl">What it is: </span>'+withTerms(it.what)+'</p>'
+    + correctionHTML(it)
+    + '<p><span class="lbl">Why it matters to you: </span>'+withTerms(it.why)+'</p>'
+    + '<div class="watch"><b>What to watch next:</b> '+it.watch+'</div>'
+    + '<div class="scores"><span>Importance <b>'+it.imp+'/'+sc+'</b></span><span>Feasibility <b>'+it.feas+'/'+sc+'</b></span><span>Triage score <b>'+scoreOf(it)+'/'+mx+'</b></span></div>'
+    + '<div class="srcs">Source: '+srcLinks+'</div>'
+    + (forModal ? '' : '<button type="button" class="detailbtn" data-detail="'+it.rank+'">Detail view →</button>')
+    + '</article>';
+}
+
+function renderAreas(){
+  var host = document.getElementById('areas');
+  var list = visibleItems();
+  var flatNote = document.getElementById('flatNote');
+  if(state.sort!=="rank"){
+    var sorted = sortItems(list);
+    var label = state.sort==="score" ? "Highest score first" : state.sort==="imp" ? "Highest importance first" : state.sort==="feas" ? "Highest feasibility first" : state.sort==="datenew" ? "Newest first — by the date printed on each card" : "Oldest first — by the date printed on each card";
+    flatNote.textContent = "Sorted view: "+label+" — cards from all areas in one list. Switch Sort back to “Relevance (rank)” to return to the area sections.";
+    flatNote.style.display = sorted.length ? 'block' : 'none';
+    host.innerHTML = sorted.length ? '<section class="area"><div class="grid">'+sorted.map(cardHTML).join('')+'</div></section>' : '';
+    return;
+  }
+  flatNote.style.display = 'none';
+  host.innerHTML = AREAS.map(function(a){
+    var cards = list.filter(function(it){ return it.area===a.id; }).sort(function(x,y){return x.rank-y.rank;}).map(cardHTML).join('');
+    if(!cards) return '';
+    return '<section class="area" data-area-section="'+a.id+'"><h2>'+a.title+'</h2><p>'+areaBlurb(a)+'</p><div class="grid">'+cards+'</div></section>';
+  }).join('');
+}
+function applyFilters(){
+  renderRank(); renderAreas();
+  var n = visibleItems().length;
+  document.getElementById('resultCount').textContent = "Showing "+n+" of "+ITEMS.length+" breakthroughs";
+  document.getElementById('noResults').style.display = (n===0) ? 'block' : 'none';
+}
+function setSeg(name, value){
+  state[name]=value;
+  document.querySelectorAll('.seg[data-filter="'+name+'"] button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-value')===value); });
+}
+function clearPresets(){ document.querySelectorAll('.preset').forEach(function(b){ b.classList.remove('active'); }); }
+
+function renderSources(){
+  var out = [];
+  ITEMS.forEach(function(it){
+    it.sources.forEach(function(s){
+      out.push('<li>#'+it.rank+' — '+s[0]+': <a href="'+s[1]+'" target="_blank" rel="noopener">'+s[1]+'</a></li>');
+    });
+  });
+  document.getElementById('srcList').innerHTML = out.join('');
+}
+
+renderSources(); applyFilters();
+document.querySelectorAll('[data-total-count]').forEach(function(el){ el.textContent = ITEMS.length; });
+
+var AREA_COLORS = {structure:"var(--accent)", design:"var(--gold)", drugs:"var(--violet)", allergy:"var(--steel)", lab:"var(--rose)"};
+(function(){
+  var top = ITEMS.filter(function(it){ return it.rank===1; })[0];
+  var spot = document.getElementById('spotlight');
+  if(spot && top){
+    spot.innerHTML = '<p class="spotlabel">★ #1 right now — top of the ranking</p>'
+      + '<h2>'+top.title+'</h2>'
+      + '<p>'+withTerms(top.what)+'</p>'
+      + '<p class="spotwatch"><b>What to watch next:</b> '+top.watch+'</p>'
+      + '<button type="button" class="detailbtn" data-detail="'+top.rank+'">Open the #1 card →</button>';
+  }
+  var chips = document.getElementById('areaChips');
+  if(chips){
+    chips.innerHTML = AREAS.map(function(a){
+      var n = ITEMS.filter(function(it){ return it.area===a.id; }).length;
+      return '<button type="button" class="areachip" data-areachip="'+a.id+'"><span class="cdot" style="background:'+AREA_COLORS[a.id]+'"></span>'+a.title+'<span class="ccount">'+n+'</span></button>';
+    }).join('');
+    chips.querySelectorAll('[data-areachip]').forEach(function(b){
+      b.addEventListener('click', function(){
+        clearPresets();
+        setSeg('area', b.getAttribute('data-areachip'));
+        applyFilters();
+        var el = document.getElementById('areas');
+        if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+})();
+
+function hbarHTML(label, pct, valText, color, rank){
+  var attrs = rank ? ' data-detail="'+rank+'" role="button" tabindex="0" title="Open detail view" style="cursor:pointer"' : '';
+  return '<div class="hbar"'+attrs+'><div class="hlab">'+label+'</div><div class="htrack"><div class="hfill" style="width:'+Math.max(pct,2)+'%;background:'+(color||'var(--accent)')+'"></div></div><div class="hval">'+valText+'</div></div>';
+}
+(function renderCharts(){
+  var top10 = ITEMS.slice().sort(function(a,b){ return pctOf(b)-pctOf(a) || a.rank-b.rank; }).slice(0,10);
+  var t10 = document.getElementById('chartTop10');
+  if(t10) t10.innerHTML = top10.map(function(it){
+    return hbarHTML('#'+it.rank+' · '+it.title, pctOf(it)*100, 'Score '+scoreOf(it)+'/'+maxOf(it)+' · '+Math.round(pctOf(it)*100)+'% of max', AREA_COLORS[it.area], it.rank);
+  }).join('');
+
+  var bands = [[0,20],[20,40],[40,60],[60,80],[80,101]];
+  var counts = bands.map(function(b){
+    return ITEMS.filter(function(it){ var p = pctOf(it)*100; return p>=b[0] && p<b[1]; }).length;
+  });
+  var hist = document.getElementById('chartHist');
+  if(hist){
+    var maxC = Math.max.apply(null, counts.concat([1]));
+    var W=520, H=230, base=196, chartH=150, bw=72, gap=(W-40-bw*5)/4;
+    var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histogram of triage score percentages across all cards">';
+    counts.forEach(function(c,i){
+      var h = c/maxC*chartH, x = 20+i*(bw+gap), y = base-h;
+      svg += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="4" fill="var(--accent)"></rect>';
+      svg += '<text x="'+(x+bw/2)+'" y="'+(y-8)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+c+'</text>';
+      svg += '<text x="'+(x+bw/2)+'" y="'+(base+20)+'" text-anchor="middle" font-size="12.5" fill="var(--muted)">'+(bands[i][0])+'–'+(bands[i][1]===101?100:bands[i][1])+'%</text>';
+    });
+    svg += '<line x1="14" y1="'+base+'" x2="'+(W-6)+'" y2="'+base+'" stroke="var(--line)" stroke-width="2"></line>';
+    svg += '<text x="20" y="'+(H-2)+'" font-size="12" fill="var(--muted)">Score % of max — count of cards per band ('+ITEMS.length+' total)</text>';
+    svg += '</svg>';
+    hist.innerHTML = svg;
+  }
+
+  var ca = document.getElementById('chartAreas');
+  if(ca) ca.innerHTML = AREAS.map(function(a){
+    var n = ITEMS.filter(function(it){ return it.area===a.id; }).length;
+    return hbarHTML(a.title, n/ITEMS.length*100, n+' of '+ITEMS.length+' cards', AREA_COLORS[a.id], null);
+  }).join('');
+
+  var cs = document.getElementById('chartStatus');
+  if(cs){
+    var rows = [["Published / available","done","var(--accent)"],["In progress","progress","var(--gold)"],["Not yet","notyet","var(--muted)"]].map(function(r){
+      var n = ITEMS.filter(function(it){ return it.s===r[1]; }).length;
+      return hbarHTML(r[0], n/ITEMS.length*100, n+' of '+ITEMS.length+' cards', r[2], null);
+    });
+    rows.push(hbarHTML("You can run / use it", ITEMS.filter(function(it){ return it.o==="ai"; }).length/ITEMS.length*100, ITEMS.filter(function(it){ return it.o==="ai"; }).length+' of '+ITEMS.length+' cards', "var(--steel)", null));
+    rows.push(hbarHTML("Needs a lab, trial team, or company", ITEMS.filter(function(it){ return it.o==="human"; }).length/ITEMS.length*100, ITEMS.filter(function(it){ return it.o==="human"; }).length+' of '+ITEMS.length+' cards', "var(--violet)", null));
+    cs.innerHTML = rows.join('');
+  }
+})();
+
+(function renderTimeline(){
+  var host = document.getElementById('timelineBody');
+  if(!host) return;
+  var groups = {}, order = [];
+  ITEMS.slice().sort(function(a,b){ return dateKey(b).key-dateKey(a).key || a.rank-b.rank; }).forEach(function(it){
+    var lab = dateGroupLabel(it);
+    if(!groups[lab]){ groups[lab] = []; order.push(lab); }
+    groups[lab].push(it);
+  });
+  host.innerHTML = order.map(function(lab){
+    var items = groups[lab].slice().sort(function(a,b){ return a.rank-b.rank; });
+    return '<div class="tlgroup"><h3>'+lab+'<span class="tlcount">'+items.length+(items.length===1?' card':' cards')+'</span></h3><ul class="tllist">'
+      + items.map(function(it){
+        return '<li><button type="button" class="tlitem" data-detail="'+it.rank+'"><span class="tlrank">#'+it.rank+'</span><span>'+it.title+'</span><span class="tlarea">'+areaName[it.area]+'</span></button></li>';
+      }).join('') + '</ul></div>';
+  }).join('');
+})();
+
+var modalRank = 1;
+function openDetail(rank){
+  var it = ITEMS.filter(function(x){ return x.rank===rank; })[0];
+  if(!it) return;
+  modalRank = rank;
+  document.getElementById('modalTitle').textContent = 'Detail view — card #'+rank+' of '+ITEMS.length;
+  document.getElementById('modalBody').innerHTML = cardHTML(it, true).replace(' id="card-'+rank+'"', '');
+  var ov = document.getElementById('detailOverlay');
+  ov.classList.add('open');
+  ov.scrollTop = 0;
+  var c = document.getElementById('modalClose');
+  if(c && c.focus) c.focus();
+}
+function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+function stepDetail(d){
+  var r = modalRank + d;
+  if(r<1) r = ITEMS.length;
+  if(r>ITEMS.length) r = 1;
+  openDetail(r);
+}
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-detail]') : null;
+  if(el){ openDetail(parseInt(el.getAttribute('data-detail'),10)); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Enter' && e.target && e.target.getAttribute && e.target.getAttribute('data-detail') && e.target.tagName!=='BUTTON'){
+    openDetail(parseInt(e.target.getAttribute('data-detail'),10));
+  }
+  if(e.key==='Escape') closeDetail();
+});
+document.getElementById('modalClose').addEventListener('click', closeDetail);
+document.getElementById('modalPrev').addEventListener('click', function(){ stepDetail(-1); });
+document.getElementById('modalNext').addEventListener('click', function(){ stepDetail(1); });
+document.getElementById('detailOverlay').addEventListener('click', function(e){ if(e.target===this) closeDetail(); });
+
+var calcScale = 5;
+function runCalc(){
+  var imp = parseInt(document.getElementById('calcImp').value,10);
+  var feas = parseInt(document.getElementById('calcFeas').value,10);
+  document.getElementById('calcImpOut').textContent = imp;
+  document.getElementById('calcFeasOut').textContent = feas;
+  var score = imp*feas, mx = calcScale*calcScale, pct = score/mx;
+  document.getElementById('calcScore').innerHTML = score+'<span style="font-size:1.1rem;color:var(--muted)"> / '+mx+'</span>';
+  document.getElementById('calcPct').textContent = 'That is '+Math.round(pct*100)+'% of the max on the '+calcScale+'-point scale.';
+  var below = ITEMS.filter(function(it){ return pctOf(it) < pct; }).length;
+  var tied = ITEMS.filter(function(it){ return Math.abs(pctOf(it)-pct) < 0.0001; });
+  var txt = 'Against the '+ITEMS.length+' cards on this hub, that score % outranks '+below+' of them';
+  if(tied.length) txt += ' and ties '+tied.length+' ('+tied.map(function(it){ return '#'+it.rank; }).join(', ')+')';
+  txt += '. Rank order on the hub is still relevance to Sam — a low score can rank high if it is the only shot at something that matters.';
+  document.getElementById('calcPlace').textContent = txt;
+}
+document.getElementById('calcImp').addEventListener('input', runCalc);
+document.getElementById('calcFeas').addEventListener('input', runCalc);
+document.querySelectorAll('[data-calcscale]').forEach(function(b){
+  b.addEventListener('click', function(){
+    calcScale = parseInt(b.getAttribute('data-calcscale'),10);
+    document.querySelectorAll('[data-calcscale]').forEach(function(x){ x.classList.toggle('active', x===b); });
+    ['calcImp','calcFeas'].forEach(function(id){
+      var el = document.getElementById(id);
+      el.max = calcScale;
+      if(parseInt(el.value,10) > calcScale) el.value = calcScale;
+    });
+    runCalc();
+  });
+});
+runCalc();
+
+var searchInput = document.getElementById('search');
+searchInput.addEventListener('input', function(){
+  state.q = searchInput.value.trim().toLowerCase();
+  clearPresets();
+  applyFilters();
+});
+
+document.querySelectorAll('.seg[data-filter]').forEach(function(seg){
+  var name = seg.getAttribute('data-filter');
+  seg.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ clearPresets(); setSeg(name, b.getAttribute('data-value')); applyFilters(); });
+  });
+});
+
+document.querySelectorAll('.preset').forEach(function(b){
+  b.addEventListener('click', function(){
+    var p = b.getAttribute('data-preset');
+    clearPresets(); b.classList.add('active');
+    setSeg('sort','rank'); setSeg('owner','all'); setSeg('status','all'); setSeg('area','all');
+    if(p==='top') setSeg('sort','score');
+    else if(p==='ai-now'){ setSeg('owner','ai'); setSeg('status','notyet'); setSeg('sort','score'); }
+    else if(p==='human'){ setSeg('owner','human'); }
+    else if(p==='done'){ setSeg('status','done'); }
+    else if(p==='notyet'){ setSeg('status','notyet'); }
+    applyFilters();
+    var el = document.getElementById('areas');
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+document.getElementById('clearFilters').addEventListener('click', function(){
+  clearPresets();
+  setSeg('sort','rank'); setSeg('owner','all'); setSeg('status','all'); setSeg('area','all');
+  state.q=''; searchInput.value='';
+  applyFilters();
+});
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('.term') : null;
+  document.querySelectorAll('.term.open').forEach(function(el){ if(el!==t) el.classList.remove('open'); });
+  if(t) t.classList.toggle('open');
+});
+
+document.getElementById('refreshBtn').addEventListener('click', function(){
+  this.textContent = '↻ Refreshing — loading the latest published build…';
+  this.disabled = true;
+  var u = new URL(window.location.href);
+  u.searchParams.set('_refresh', String(Date.now()));
+  window.location.replace(u.toString());
+});
+</script>
+</body>
+</html>
